@@ -4,7 +4,10 @@ root:
 node:
   '{' node-element-list '}';
 node-element:
-  |'"'identifier'"' ':' value;
+  |field
+  |array;
+field:
+  '"'identifier'"' ':' value
 node-element-list:
   node-element
   |node-element ',' node-element-list;
@@ -18,6 +21,7 @@ value:
   |str-value
   |int-value
   |node
+  |data
   |array;
 value-list:
   value
@@ -27,11 +31,11 @@ str-value:
 id-value:
   '"'identifier'"';
 id-field:
-  '"id"' ':' id-value;
+  '"id"' ':' id-value ',';
 status-field:
-  '"status"' ':' value;
+  '"status"' ':' value ',';
 data-field:
-  '"data"' ':' value;
+  '"data"' ':' value ',';
 array:
   '[' value-list ']';
 unit:
@@ -43,15 +47,49 @@ data:
   |timetable-data
   |race-data
   |tarakan-data
+  |stadium-data
   |track-data
   |broker-data
   |client-data
+  |bet-data
   |request-data;
+
 request:
-  id-field
-  data-field;
+  id-field data-field;
 response:
+  id-field status-field data-field;
+  
+tarakans:
+  '[' ('{'tarakan-data'}' ',')+ ']';
+team-data:
   id-field
-  status-field
-  data-field;
+  '"tarakans"' ':' tarakans;
+tarakan-data:
+  id-field;
+race-data:
+  id-field
+  '"track"' ':' id-value ','
+  '"racers"' ':' tarakans;
+timetable-data:
+  '[' ('{'race-data'}' ',')+ ']';
+track-data:
+  id-field
+  '"lanes"' ':' int-value ','
+  '"quota"' ':' int-value;
+tracks:
+  ('{'track-data'}' ',')+;
+stadium-data:
+  '['tracks']';
+
+client-data:
+  id-field
+  '"balance"' ':' int-value;
+bet-data:
+  '"race"' : identifier ','
+  '"tarakan"' : identifier ','
+  '"client"' : identifier ','
+  '"amount"' : int-value;
+broker-data
+  '"clients"' : '['('{' client-data '}' ',')+']' ','
+  '"bets"' : '['('{' bet-data '}' ',')+']' ',';
 ```
