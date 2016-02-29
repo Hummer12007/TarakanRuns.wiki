@@ -1,44 +1,43 @@
 ```
 root:
-  '{' unit '}'
+  '{' unit '}';
 node:
-  '{' node-element-list '}'
+  '{' node-element-list '}';
 node-element:
-  
-  |'"'identifier'"' ':' value
+  |'"'identifier'"' ':' value;
 node-element-list:
   node-element
-  |node-element ',' node-element-list
+  |node-element ',' node-element-list;
 identifier:
   letter
   |number
   |letter identifier
-  |identifier number
+  |identifier number;
 value:
   id-value
   |str-value
   |int-value
   |node
-  |array
+  |array;
 value-list:
   value
-  |value ',' value-list
+  |value ',' value-list;
 str-value:
-  '"' string '"'
+  '"' string '"';
 id-value:
-  '"'identifier'"'
+  '"'identifier'"';
 id-field:
-  '"id"' ':' id-value
+  '"id"' ':' id-value;
 status-field:
-  '"status"' ':' value
+  '"status"' ':' value;
 data-field:
-  '"data"' ':' value
+  '"data"' ':' value;
 array:
-  '[' value-list ']'
+  '[' value-list ']';
 unit:
   data
   |request
-  |response
+  |response;
 data:
   |team-data
   |timetable-data
@@ -47,12 +46,12 @@ data:
   |track-data
   |broker-data
   |client-data
-  |request-data
+  |request-data;
 request:
   id-field
-  data-field
+  data-field;
 response:
   id-field
   status-field
-  data-field
+  data-field;
 ```
