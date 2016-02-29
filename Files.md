@@ -1,3 +1,4 @@
+'''
 teams/
 --$teamname.json
 {
@@ -118,3 +119,4 @@ ready
 		..
 	}
 }
+'''
