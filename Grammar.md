@@ -1,48 +1,46 @@
 ```
-root:
+root =
   '{' unit '}';
-node:
+node =
   '{' node-element-list '}';
-node-element:
+node-element =
   |field
   |array;
-field:
+field =
   '"'identifier'"' ':' value
-node-element-list:
-  node-element
-  |node-element ',' node-element-list;
-identifier:
+node-element-list =
+  {node-element ',' };
+identifier =
   letter
   |number
   |letter identifier
   |identifier number;
-value:
+value =
   id-value
   |str-value
   |int-value
   |node
   |data
   |array;
-value-list:
-  value
-  |value ',' value-list;
-str-value:
+value-list =
+  {value ','};
+str-value =
   '"' string '"';
-id-value:
+id-value =
   '"'identifier'"';
-id-field:
+id-field =
   '"id"' ':' id-value ',';
-status-field:
+status-field =
   '"status"' ':' value ',';
-data-field:
+data-field =
   '"data"' ':' value ',';
-array:
+array =
   '[' value-list ']';
-unit:
+unit =
   data
   |request
   |response;
-data:
+data =
   |team-data
   |timetable-data
   |race-data
@@ -54,42 +52,42 @@ data:
   |bet-data
   |request-data;
 
-request:
+request =
   id-field data-field;
-response:
+response =
   id-field status-field data-field;
-  
-tarakans:
-  '[' ('{'tarakan-data'}' ',')+ ']';
-team-data:
+
+tarakans =
+  '[' {'{'tarakan-data'}' ','} ']';
+team-data =
   id-field
   '"tarakans"' ':' tarakans;
-tarakan-data:
+tarakan-data =
   id-field;
-race-data:
+race-data =
   id-field
   '"track"' ':' id-value ','
   '"racers"' ':' tarakans;
-timetable-data:
-  '[' ('{'race-data'}' ',')+ ']';
-track-data:
+timetable-data =
+  '[' {'{'race-data'}' ','} ']';
+track-data =
   id-field
   '"lanes"' ':' int-value ','
   '"quota"' ':' int-value;
-tracks:
+tracks =
   ('{'track-data'}' ',')+;
-stadium-data:
+stadium-data =
   '['tracks']';
 
-client-data:
+client-data =
   id-field
   '"balance"' ':' int-value;
-bet-data:
+bet-data =
   '"race"' : identifier ','
   '"tarakan"' : identifier ','
   '"client"' : identifier ','
   '"amount"' : int-value;
-broker-data
-  '"clients"' : '['('{' client-data '}' ',')+']' ','
-  '"bets"' : '['('{' bet-data '}' ',')+']' ',';
+broker-data =
+  '"clients"' : '['{'{' client-data '}' ','}']' ','
+  '"bets"' : '['{'{' bet-data '}' ','}']' ',';
 ```
